@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Curiosity to Craft</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap');
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #0f1115;
+            font-family: 'Outfit', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .slideshow-container {
+            position: relative;
+            width: 90vw;
+            max-width: 1200px;
+            aspect-ratio: 16 / 9;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            overflow: hidden;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.05);
+            transition: transform 8s ease-out;
+        }
+
+        .slide.active img {
+            transform: scale(1); /* Subtle zoom-out effect */
+        }
+
+        .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 60px 40px 40px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 60%, transparent 100%);
+            color: white;
+            box-sizing: border-box;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 1s ease 0.5s;
+        }
+
+        .slide.active .overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .overlay h2 {
+            margin: 0 0 10px 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #ffffff;
+        }
+
+        .overlay p {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 300;
+            line-height: 1.5;
+            color: #d1d5db;
+            max-width: 800px;
+        }
+
+        .controls {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            z-index: 2;
+            display: flex;
+            gap: 15px;
+        }
+
+        button {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .indicators {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            z-index: 2;
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 30px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .dot.active {
+            background: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slideshow-container">
+        
+        <div class="slide active">
+            <img src="http://googleusercontent.com/image_generation_content/0" alt="Curiosity">
+            <div class="overlay">
+                <h2>Chapter 1 — Curiosity</h2>
+                <p>The foundational spark. A glimpse through a window into a world of digital wonder and endless possibility.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="http://googleusercontent.com/image_generation_content/1" alt="Giving Back">
+            <div class="overlay">
+                <h2>Chapter 2 — Giving Back</h2>
+                <p>Spreading the spark. Bringing the electric energy of digital literacy to places it has never reached before.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="http://googleusercontent.com/image_generation_content/2" alt="Under the Hood">
+            <div class="overlay">
+                <h2>Chapter 3 — Under the Hood</h2>
+                <p>Deep focus and intense creativity. Pulling apart the glowing layers of AI and building from scratch.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="http://googleusercontent.com/image_generation_content/3" alt="Noise into Narrative">
+            <div class="overlay">
+                <h2>Chapter 4 — Noise into Narrative</h2>
+                <p>Orchestrating the storm. Transforming chaotic data into clean, beautiful, and actionable insights.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="http://googleusercontent.com/image_generation_content/4" alt="Where Code Becomes Craft">
+            <div class="overlay">
+                <h2>Chapter 5 — Where Code Becomes Craft</h2>
+                <p>The ultimate fusion. Reaching into the worlds of pure logic and human emotion to forge something entirely new.</p>
+            </div>
+        </div>
+
+        <div class="indicators">
+            <div class="dot active" onclick="goToSlide(0)"></div>
+            <div class="dot" onclick="goToSlide(1)"></div>
+            <div class="dot" onclick="goToSlide(2)"></div>
+            <div class="dot" onclick="goToSlide(3)"></div>
+            <div class="dot" onclick="goToSlide(4)"></div>
+        </div>
+
+        <div class="controls">
+            <button onclick="prevSlide()">&#10094;</button>
+            <button onclick="nextSlide()">&#10095;</button>
+        </div>
+
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        let slideInterval;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            let next = (currentSlide + 1) % slides.length;
+            showSlide(next);
+            resetInterval();
+        }
+
+        function prevSlide() {
+            let prev = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(prev);
+            resetInterval();
+        }
+
+        function goToSlide(index) {
+            showSlide(index);
+            resetInterval();
+        }
+
+        function resetInterval() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 6000); // Changes slide every 6 seconds
+        }
+
+        // Start autoplay
+        resetInterval();
+    </script>
+</body>
+</html>
+fonts.googleapis.com
